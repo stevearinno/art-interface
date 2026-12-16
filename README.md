@@ -53,16 +53,16 @@ or
 ├── go.mod
 ├── cmd
 │   └── server
-│       └── main.go           # Main file, reads input arguments, arguments passing
+│       └── main.go           # Starts HTTP server, serves assets/templates, handles form requests
 ├── internal                 
 │   └── rle
-│       ├── decode.go         # Validates the input and parse each group into a full plain art text
-│       ├── encode.go         # Reads the input and apply run length encoding to the plain art text
-│       ├── decode_test.go    # Unit tests for decoding logic
-│       └── encode_test.go    # Unit tests for encoding logic
+│       ├── decode.go         # Validates the input and decodes RLE into a full plain art text
+│       ├── encode.go         # Encodes plain text using RLE
+│       ├── decode_test.go    # Unit tests for decoding
+│       └── encode_test.go    # Unit tests for encoding
 └── web
     ├── static
-    │   └── style.css         # Formats the layout of a webpage
+    │   └── style.css         # Page layout and styling
     └── templates
         └── index.html        # Main entry point for the website
 
