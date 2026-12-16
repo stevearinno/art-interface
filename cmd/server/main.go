@@ -22,6 +22,8 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
+	staticDir := http.Dir("web/static")
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(staticDir)))
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -57,7 +59,6 @@ func main() {
 
 		if err != nil {
 			data.Error = err.Error()
-			data.Output = "[ERROR] " + data.Error
 			w.WriteHeader(http.StatusBadRequest)
 		} else {
 			data.Output = output

@@ -7,3 +7,18 @@ h1 {
 p {
   color: red;
 }
+.error-msg {
+    color: #c62828;
+    font-weight: bold;
+}
+
+.result-out {
+    /*color: black;*/
+    border-style: solid;
+    width: 700px;
+    padding: 25px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    background-color: lightblue;
+
+}

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-US">
     <head>
-        <!--<link rel="stylesheet" href ="style.css">-->
+        <link rel="stylesheet" href ="/static/style.css">
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
         <title> ASCII Art Decoder </title>
@@ -19,9 +19,13 @@
                 <button type="submit" name="action" value="encode">Encode</button>
             </form>
 
+            {{ if .Error }}
+            <p class="error-msg">[ERROR] {{ .Error }}</p>
+            {{ end }}
+
             <section aria-label="Decoded output">
                 <h2>Result</h2>
-                <pre>{{ .Output }}</pre>
+                <pre class="result-out">{{ .Output }}</pre>
             </section>
         </main>
     </body>
