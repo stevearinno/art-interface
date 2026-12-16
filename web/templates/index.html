@@ -4,19 +4,24 @@
         <link rel="stylesheet" href ="/static/style.css">
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
-        <title> ASCII Art Decoder </title>
+        <title> ASCII Art Codec </title>
     </head>
     <body>
         <main>
-            <h1>Art Decoder</h1>
+            <h1>ASCII Art Codec</h1>
 
             <form method="POST" action="/decoder">
                 <p><label for="art-input">Encoded or plain art text:</label></p>
                     <textarea id="art-input" name="input" rows="8" cols="50" placeholder="Paste your art text here.">{{ .Input }}</textarea>
                 <br>
-                <!--<input type="submit" value="Submit">-->
                 <button type="submit" name="action" value="decode">Decode</button>
                 <button type="submit" name="action" value="encode">Encode</button>
+                <p class="check-box">
+                    <label>
+                        <input type="checkbox" name="optimize" value="on" {{ if .Optimize }}checked{{ end }}>
+                        Optimize encoding
+                    </label>
+                </p>
             </form>
 
             {{ if .Error }}

@@ -7,6 +7,9 @@ h1 {
 p {
   color: red;
 }
+.check-box {
+    color: black;
+}
 .error-msg {
     color: #c62828;
     font-weight: bold;

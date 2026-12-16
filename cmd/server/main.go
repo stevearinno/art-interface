@@ -9,9 +9,10 @@ import (
 )
 
 type PageData struct {
-	Input  string
-	Output string
-	Error  string
+	Input    string
+	Output   string
+	Error    string
+	Optimize bool
 }
 
 func main() {
@@ -43,6 +44,7 @@ func main() {
 
 		input := r.FormValue("input")
 		action := r.FormValue("action")
+		optimize := r.FormValue("optimize") == "on"
 		output := ""
 		var err error
 
@@ -50,11 +52,11 @@ func main() {
 		case "decode":
 			output, err = rle.Decode(input)
 		case "encode":
-			output, err = rle.Encode(input, true)
+			output, err = rle.Encode(input, optimize)
 
 		}
 
-		data := PageData{Input: input}
+		data := PageData{Input: input, Optimize: optimize}
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
 		if err != nil {
