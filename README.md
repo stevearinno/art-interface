@@ -32,18 +32,58 @@ cd interface
 go build -o server ./cmd/server
 ```
 
+
 ## Usage
 
 Ensure you have Go installed (version 1.25 or higher is recommended).
 
+<ol>
+<li>
+
+Start the server from the project root:
+
 ```bash
 go run ./cmd/server
 ```
-or
+
+Or run a pre-built binary:
 
 ```bash
 ./server
 ```
+
+</li>
+<li>
+
+Open your browser and go to:
+
+```text
+http://localhost:8080
+```
+
+</li>
+<li>
+
+Enter text in the input box, optionally check Optimize encoding, and click Encode or Decode.
+
+</li>
+<li>
+
+Press `Ctrl` + `C` in the terminal to stop the server.
+
+</li>
+<li>
+
+**[Optional]** For running the test files:
+
+```bash
+go test ./...
+```
+
+</li>
+</ol>
+
+
 
 
 ## Project structure
@@ -68,15 +108,31 @@ or
 
 ```
 
+
 ## Bonus features
 
-1. **Color and Formatting:** Includes various text color, background color, and text formatting.
+<ol>
+<li>
 
-2. **External CSS:** Utilizes an external CSS file to define the formatting of the HTML file.
+**Color and Formatting:** Includes various text color, background color, and text formatting.
 
-3. **Art Encoder:** Fascilitates the encoding of the ASCII art which is done by the server.
+</li>
+<li>
 
-4. **Optimized Encoder:** Provides options whether the encoder optimizes the output.
+**External CSS:** Utilizes an external CSS file to define the formatting of the HTML file.
+
+</li>
+<li>
+
+**Art Encoder:** Facilitates the encoding of ASCII art, which is handled by the server.
+
+</li>
+<li>
+
+**Optimized Encoder:** Provides options for whether the encoder optimizes the output.
+
+</li>
+</ol>
 
 
 ## Credits
