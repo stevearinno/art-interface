@@ -10,8 +10,16 @@ p {
 .check-box {
     color: black;
 }
+
+.buttons:hover {box-shadow: 0 8px 16px 0 rgba(0,0,0,0.6);}
+
 .error-msg {
     color: #c62828;
+    font-weight: bold;
+}
+
+.status-msg {
+    color:black;
     font-weight: bold;
 }
 
@@ -25,3 +33,11 @@ p {
     background-color: lightblue;
 
 }
+
+
+.input:focus {
+    outline: none !important;
+    border:1px solid red;
+    box-shadow: 0 0 10px #719ECE;
+    background-color: ivory;
+  }

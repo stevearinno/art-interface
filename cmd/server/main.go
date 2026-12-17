@@ -12,6 +12,7 @@ type PageData struct {
 	Input    string
 	Output   string
 	Error    string
+	Status   string
 	Optimize bool
 }
 
@@ -28,7 +29,8 @@ func main() {
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := tmpl.Execute(w, PageData{}); err != nil {
+
+		if err := tmpl.Execute(w, PageData{Status: "200 OK Second"}); err != nil {
 			http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 			log.Printf("template execution error: %v", err)
 			return
@@ -61,9 +63,11 @@ func main() {
 
 		if err != nil {
 			data.Error = err.Error()
+			data.Status = "400 Bad Request"
 			w.WriteHeader(http.StatusBadRequest)
 		} else {
 			data.Output = output
+			data.Status = "202 Accepted"
 			w.WriteHeader(http.StatusAccepted)
 		}
 

@@ -12,10 +12,10 @@
 
             <form method="POST" action="/decoder">
                 <p><label for="art-input">Encoded or plain art text:</label></p>
-                    <textarea id="art-input" name="input" rows="8" cols="50" placeholder="Paste your art text here.">{{ .Input }}</textarea>
+                    <textarea id="art-input" name="input" rows="8" cols="50" placeholder="Paste your art text here." class = "input">{{ .Input }}</textarea>
                 <br>
-                <button type="submit" name="action" value="decode">Decode</button>
-                <button type="submit" name="action" value="encode">Encode</button>
+                <button class="button buttons" type="submit" name="action" value="decode">Decode</button>
+                <button class="button buttons" type="submit" name="action" value="encode">Encode</button>
                 <p class="check-box">
                     <label>
                         <input type="checkbox" name="optimize" value="on" {{ if .Optimize }}checked{{ end }}>
@@ -27,6 +27,8 @@
             {{ if .Error }}
             <p class="error-msg">[ERROR] {{ .Error }}</p>
             {{ end }}
+
+            <p class="status-msg">Status: {{ .Status }}</p>
 
             <section aria-label="Decoded output">
                 <h2>Result</h2>
