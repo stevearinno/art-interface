@@ -1,14 +1,33 @@
 body {
   background-color: powderblue;
 }
-h1 {
-  color: blue;
-}
+
 p {
   color: red;
+  font-size: 20px;
 }
+
+
+.ex1 {
+    border: 5px outset red;
+    background-color: yellow;
+    text-align: center;
+    font-size: 30px;
+}
+
 .check-box {
     color: black;
+}
+
+.buttons {
+  background-color: blue;
+  width: 200px;
+  font-size: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 3px solid yellow;
+  color: white;
+  cursor: pointer;
 }
 
 .buttons:hover {box-shadow: 0 8px 16px 0 rgba(0,0,0,0.6);}
@@ -26,7 +45,7 @@ p {
 .result-out {
     /*color: black;*/
     border-style: solid;
-    width: 700px;
+    width: 100%;
     padding: 25px;
     box-sizing: border-box;
     overflow-x: auto;
@@ -34,10 +53,15 @@ p {
 
 }
 
+.input {
+    width: 100%;
+    box-sizing: border-box;
+}
 
 .input:focus {
     outline: none !important;
     border:1px solid red;
     box-shadow: 0 0 10px #719ECE;
     background-color: ivory;
+    inline-size: 100%;
   }
